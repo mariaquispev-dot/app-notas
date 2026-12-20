@@ -1,20 +1,29 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <title>App Notas</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>App Notas</title>
+  <link rel="stylesheet" href="estilos.css">
+  <script src="app.js" defer></script>
 </head>
 <body>
+  <main>
     <h1>Mis notas</h1>
-    <input id="nota" placeholder="Escribe una nota">
-    <button onclick="agregar()">Agregar</button>
+    <form id="form">
+      <label for="nota">Nueva nota</label>
+      <div class="fila">
+        <input id="nota" type="text" placeholder="Escribe una nota">
+        <button id="agregar" type="submit" disabled>Agregar</button>
+      </div>
+    </form>
+
+    <p id="estado" role="status"></p>
+    <div id="deshacer-box">
+      <span id="deshacer-msg"></span>
+      <button id="deshacer" class="deshacer" type="button">Deshacer</button>
+    </div>
     <ul id="lista"></ul>
-    <script>
-        function agregar() {
-            const texto = document.getElementById("nota").value; const item =
-            document.createElement("li"); item.textContent = texto;
-            document.getElementById("lista").appendChild(item);
-        }
-    </script>
+  </main>
 </body>
 </html>
